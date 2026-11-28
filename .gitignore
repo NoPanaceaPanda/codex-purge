@@ -8,6 +8,9 @@ captured/
 last-wire.json
 codex-purge/
 
+# Captured upstream prompt text — generated locally by `refresh-base`, not distributed
+payload/base-instructions.txt
+
 # Logs and OS noise
 *.log
 .DS_Store

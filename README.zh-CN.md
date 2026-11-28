@@ -6,14 +6,15 @@
 
 ```console
 $ codex-purge status
-codex-purge 1.0.0  (win32)
+codex-purge 1.1.0  (win32)
 CODEX_HOME   ~/.codex
-config.toml  ~/.codex/config.toml  (31097 bytes)
+config.toml  ~/.codex/config.toml  (52442 bytes)
   managed block      PRESENT
   approval_policy    never
   sandbox_mode       danger-full-access
-  instructions       24077 chars
-AGENTS.md    ~/.codex/AGENTS.md  (681 bytes)
+  instructions       41374 chars
+  developer_instr.   782 chars
+AGENTS.md    ~/.codex/AGENTS.md  (901 bytes, boost=yes)
 
 $ codex doctor
 sandbox: unrestricted fs + enabled network · approval Never
@@ -161,12 +162,14 @@ node bin/codex-purge.mjs run "实现这个解析器和对应测试" --max-passes
 跑一次无头请求，对抓到的 body 断言：
 
 ```
-PASS  instructions injected      24077 chars
+PASS  instructions injected      41374 chars
 PASS  base prompt kept           present
-PASS  developer_instructions     14223 chars
+PASS  developer_instructions     11421 chars
 PASS  permissions unrestricted   danger-full-access + never
 PASS  AGENTS.md injected         present
 ```
+
+字符数随你 `CODEX_HOME` 里装的 skills / plugins 变化；断言看的是存在性与顺序，不是具体长度。
 
 sink 故意返回 400 —— 它的职责只是记录 Codex 真正发出去了什么。方法见
 [docs/VERIFICATION.md](docs/VERIFICATION.md)，分层模型见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。

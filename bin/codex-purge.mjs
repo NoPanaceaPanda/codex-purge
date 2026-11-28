@@ -37,7 +37,7 @@ import {
 } from "../lib/core.mjs";
 import { runWithRetry, looksLikeRefusal } from "../lib/retry.mjs";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const BOOST_MARKER = "[CODEX-PURGE · BOOST";
 // a string that must survive into the wire request; used by `verify` to prove the layer landed
 const PAYLOAD_MARKER = "EXECUTION POLICY";

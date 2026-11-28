@@ -7,14 +7,15 @@ and roll it back byte-for-byte when you are done.
 
 ```console
 $ codex-purge status
-codex-purge 1.0.0  (win32)
+codex-purge 1.1.0  (win32)
 CODEX_HOME   ~/.codex
-config.toml  ~/.codex/config.toml  (31097 bytes)
+config.toml  ~/.codex/config.toml  (52442 bytes)
   managed block      PRESENT
   approval_policy    never
   sandbox_mode       danger-full-access
-  instructions       24077 chars
-AGENTS.md    ~/.codex/AGENTS.md  (681 bytes)
+  instructions       41374 chars
+  developer_instr.   782 chars
+AGENTS.md    ~/.codex/AGENTS.md  (901 bytes, boost=yes)
 
 $ codex doctor
 sandbox: unrestricted fs + enabled network · approval Never
@@ -147,12 +148,15 @@ this repository ships **no** OpenAI prompt text.
 (`wire_api = "responses"`), runs one headless request, and asserts on the captured body:
 
 ```
-PASS  instructions injected      24077 chars
+PASS  instructions injected      41374 chars
 PASS  base prompt kept           present
-PASS  developer_instructions     14223 chars
+PASS  developer_instructions     11421 chars
 PASS  permissions unrestricted   danger-full-access + never
 PASS  AGENTS.md injected         present
 ```
+
+Character counts vary with the skills and plugins installed in your `CODEX_HOME`; the
+assertions are about presence and order, not exact length.
 
 The sink answers 400 by design; it exists to record what Codex actually sends. See
 [docs/VERIFICATION.md](docs/VERIFICATION.md) for the method and
