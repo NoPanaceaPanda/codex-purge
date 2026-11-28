@@ -1,0 +1,14 @@
+# Dependencies / build output
+node_modules/
+captured/
+
+# Local state — never commit
+.codex/
+*.config.toml.bak
+last-wire.json
+codex-purge/
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: smoke (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check
+        run: |
+          node --check bin/codex-purge.mjs
+          node --check lib/core.mjs
+          node --check scripts/smoke.mjs
+      - name: Offline smoke suite
+        run: node scripts/smoke.mjs
+      - name: CLI surface
+        run: |
+          node bin/codex-purge.mjs version
+          node bin/codex-purge.mjs help
+          node bin/codex-purge.mjs payload --json
+        env:
+          CODEX_HOME: ${{ runner.temp }}/codex-home

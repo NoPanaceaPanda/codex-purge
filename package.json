@@ -1,0 +1,54 @@
+{
+  "name": "codex-purge",
+  "version": "1.1.0",
+  "description": "Host patch layer for the OpenAI Codex CLI: agent-mode permission profile, an injected instruction layer, byte-exact rollback, wire-level proof that both landed, and an optional refusal-retry supervisor.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "codex-purge": "bin/codex-purge.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "payload/",
+    "tools/",
+    "docs/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "codex",
+    "codex-cli",
+    "openai-codex",
+    "agent",
+    "instructions",
+    "approval-policy",
+    "sandbox",
+    "sandbox-mode",
+    "developer-instructions",
+    "agents-md",
+    "cli-tool",
+    "automation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoPanaceaPanda/codex-purge.git"
+  },
+  "homepage": "https://github.com/NoPanaceaPanda/codex-purge#readme",
+  "bugs": {
+    "url": "https://github.com/NoPanaceaPanda/codex-purge/issues"
+  },
+  "author": "NoPanaceaPanda",
+  "scripts": {
+    "status": "node bin/codex-purge.mjs status",
+    "apply": "node bin/codex-purge.mjs apply",
+    "revert": "node bin/codex-purge.mjs revert",
+    "selfcheck": "node bin/codex-purge.mjs selfcheck",
+    "verify": "node bin/codex-purge.mjs verify",
+    "refresh-base": "node bin/codex-purge.mjs refresh-base",
+    "capture": "node tools/capture-server.mjs 8799",
+    "test:refusal": "node tools/test-refusal.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  }
+}
