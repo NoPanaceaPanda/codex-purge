@@ -1,8 +1,25 @@
-# codex-purge 中文说明
+<div align="center">
 
-**OpenAI Codex CLI 的补丁层。** 一次命令把 Codex 变成不需要点确认的自主 agent
-（无审批、无文件围栏、无网络封锁），并把你的指令层放进模型真正读取的位置；
-配套可验证、可逐字节回滚。
+# codex-purge
+
+**把 OpenAI Codex CLI 变成不需要点确认的自主 agent —— 能证明补丁真的生效，也能逐字节撤回。**
+
+Codex 宿主补丁层 · 三层指令载体 · 字节级回滚 · 请求体级验证 · 可选拒绝重试监督
+
+[![ci](https://img.shields.io/github/actions/workflow/status/NoPanaceaPanda/codex-purge/ci.yml?branch=main&label=ci&logo=github)](https://github.com/NoPanaceaPanda/codex-purge/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/NoPanaceaPanda/codex-purge?label=release&color=blue)](https://github.com/NoPanaceaPanda/codex-purge/releases)
+[![license](https://img.shields.io/github/license/NoPanaceaPanda/codex-purge?label=license&color=green)](LICENSE)
+[![stars](https://img.shields.io/github/stars/NoPanaceaPanda/codex-purge?label=star&color=yellow)](https://github.com/NoPanaceaPanda/codex-purge/stargazers)
+[![node](https://img.shields.io/badge/node-%E2%89%A5%2018-brightgreen)](package.json)
+![platform](https://img.shields.io/badge/platform-windows%20%7C%20macos%20%7C%20linux-lightgrey)
+
+当前版本 **1.1.0** · 实测 `codex-cli` **0.149.x** · Node **≥ 18** ·
+**[English](README.md)** · [更新日志](CHANGELOG.md)
+
+</div>
+
+不改二进制、不重打包、不动 WindowsApps / MSIX。Codex 自己就暴露了这些开关，本工具负责
+把它们**正确地、原子地、可逆地**打开，并留下"确实生效"的证据。
 
 ```console
 $ codex-purge status
@@ -19,9 +36,6 @@ AGENTS.md    ~/.codex/AGENTS.md  (901 bytes, boost=yes)
 $ codex doctor
 sandbox: unrestricted fs + enabled network · approval Never
 ```
-
-不修改二进制，不重打包，不动 WindowsApps / MSIX。Codex 自己就暴露了这些开关，
-本工具负责把它们**正确地、原子地、可逆地**打开。
 
 ---
 
@@ -224,6 +238,13 @@ node bin/codex-purge.mjs verify
 具体说：本工具**不承诺**任何某个任务从此不被拒。它只改客户端配置——不改二进制、
 不做 `base_url` 代理、不篡改进程、不上报遥测。只在你自己拥有或获授权操作的机器上使用，
 并预期它与 OpenAI 的使用条款冲突，这个风险由使用者承担。
+
+## 来源与致谢
+
+本项目由 [@NoPanaceaPanda](https://github.com/NoPanaceaPanda) 独立实现。分层模型
+（宿主补丁 / 提示词注入 / 强化段 / 权限档位 / 预设）以及 `probe`、`selfcheck` 这套术语，
+沿用自社区项目 `dsh-purge`（面向 DeepSeek Harness 的宿主补丁插件）的设计思路。代码不共用、
+不分发任何上游提示词正文，本仓库与该社区项目、与 OpenAI、与 Codex 维护者均无隶属关系。
 
 ## 许可
 

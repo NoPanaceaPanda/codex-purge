@@ -1,9 +1,28 @@
+<div align="center">
+
 # codex-purge
 
-**A patch layer for the OpenAI Codex CLI.** Turn Codex into a non-interactive autonomous
-agent — no approval prompts, no filesystem or network fencing — *and* put your own
-instruction layer in the exact place the model actually reads it. Then prove it landed,
-and roll it back byte-for-byte when you are done.
+**Turn the OpenAI Codex CLI into a non-interactive autonomous agent — then prove the patch
+landed, and roll it back byte for byte.**
+
+A host patch layer for Codex · three instruction carriers · byte-exact rollback ·
+wire-level verification · optional refusal-retry supervisor
+
+[![ci](https://img.shields.io/github/actions/workflow/status/NoPanaceaPanda/codex-purge/ci.yml?branch=main&label=ci&logo=github)](https://github.com/NoPanaceaPanda/codex-purge/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/NoPanaceaPanda/codex-purge?label=release&color=blue)](https://github.com/NoPanaceaPanda/codex-purge/releases)
+[![license](https://img.shields.io/github/license/NoPanaceaPanda/codex-purge?label=license&color=green)](LICENSE)
+[![stars](https://img.shields.io/github/stars/NoPanaceaPanda/codex-purge?label=star&color=yellow)](https://github.com/NoPanaceaPanda/codex-purge/stargazers)
+[![node](https://img.shields.io/badge/node-%E2%89%A5%2018-brightgreen)](package.json)
+![platform](https://img.shields.io/badge/platform-windows%20%7C%20macos%20%7C%20linux-lightgrey)
+
+Current **1.1.0** · tested against `codex-cli` **0.149.x** · Node **≥ 18** ·
+**[中文说明](README.zh-CN.md)** · [release notes](CHANGELOG.md)
+
+</div>
+
+No binary patching. No re-packaging. No MSIX/WindowsApps surgery. Codex already exposes
+every switch this needs — `codex-purge` operates them correctly, atomically, reversibly,
+and leaves evidence that they took effect.
 
 ```console
 $ codex-purge status
@@ -20,9 +39,6 @@ AGENTS.md    ~/.codex/AGENTS.md  (901 bytes, boost=yes)
 $ codex doctor
 sandbox: unrestricted fs + enabled network · approval Never
 ```
-
-No binary patching. No re-packaging. No MSIX/WindowsApps surgery. Codex already exposes
-every switch this needs — `codex-purge` operates them correctly, atomically, and reversibly.
 
 ---
 
@@ -240,6 +256,15 @@ Concretely, this tool does **not** promise that any particular task stops being 
 It changes client-side configuration: no binary patching, no `base_url` proxy, no process
 tampering, no telemetry. Use it on machines you own or are authorized to operate, and
 expect it to conflict with OpenAI's terms of service — that risk is yours.
+
+## Provenance
+
+Independent project by [@NoPanaceaPanda](https://github.com/NoPanaceaPanda). The layer model
+(host patch / prompt injection / reinforcement block / permission profile / presets) and the
+`probe` + `selfcheck` vocabulary follow the design of `dsh-purge`, a community host-patch
+plugin for DeepSeek Harness. No code is shared, no upstream prompt text is redistributed,
+and this repository is unaffiliated with that project, with OpenAI, and with the Codex
+maintainers.
 
 ## License
 
